@@ -23,10 +23,10 @@ $importId = $import->data()['id'];
 printf("Uploaded import %s\n", $importId);
 
 $mm->imports()->configure($importId, [
-    'field_mappings' => [
-        'email' => 'email',
-        'first_name' => 'first_name',
-        'last_name' => 'last_name',
+    'field_mappings' => [ // CSV column header => contact field
+        'Email' => 'email',
+        'First name' => 'first_name',
+        'Last name' => 'last_name',
     ],
     'duplicate_strategy' => 'update',
 ]);

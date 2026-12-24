@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-24
+
+### Fixed
+
+- `imports()->configure()`: `field_mappings` is documented and typed as CSV column header
+  => contact field (`['Email' => 'email']`). The docblock example had it the wrong way
+  round (`['email' => 'Email']`), and the examples only worked for lowercase headers.
+  Regenerated from the corrected spec; the API now rejects a list with a 422.
+
 ## [1.3.0] - 2026-12-03
 
 ### Added
