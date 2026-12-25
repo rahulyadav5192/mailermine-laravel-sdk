@@ -461,5 +461,3 @@ lib/Model/WebhookSecretResponse.php
 lib/Model/WebhookWithSecret.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/AnalyticsEngagementByTrackingDomainInnerTest.php
-test/Model/AnalyticsOverviewTrackingTest.php

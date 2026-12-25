@@ -78,7 +78,8 @@ $mm->tags()->assign([
 ```php
 $import = $mm->imports()->create(['file' => '/path/to/contacts.csv']);
 $mm->imports()->configure($import->data()['id'], [
-    'field_mappings' => ['email' => 'email', 'first_name' => 'first_name'],
+    // CSV column header => contact field; 'ignore' skips a column.
+    'field_mappings' => ['Email' => 'email', 'First name' => 'first_name', 'Notes' => 'ignore'],
     'duplicate_strategy' => 'update',
 ]);
 $mm->imports()->start($import->data()['id']);

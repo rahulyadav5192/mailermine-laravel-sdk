@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**field_mappings** | **string[]** |  |
+**field_mappings** | **array<string,string>** | CSV column header &#x3D;&gt; contact field. Targets: &#x60;email&#x60; (required), &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;phone&#x60;, &#x60;company&#x60;, &#x60;country&#x60;, &#x60;city&#x60;, &#x60;state&#x60;, &#x60;job_title&#x60;, &#x60;birthday&#x60;, &#x60;audience&#x60;, &#x60;tags&#x60;, &#x60;status&#x60; (also sets the subscription), &#x60;custom:&lt;field-uuid&gt;&#x60;, or &#x60;ignore&#x60; to skip the column. |
 **duplicate_strategy** | **string** |  | [optional]
 **default_status** | **string** |  | [optional]
 **import_source** | **string** |  | [optional]

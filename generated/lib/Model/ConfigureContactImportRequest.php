@@ -57,7 +57,7 @@ class ConfigureContactImportRequest implements ModelInterface, ArrayAccess, \Jso
      * @var string[]
      */
     protected static $openAPITypes = [
-        'field_mappings' => 'string[]',
+        'field_mappings' => 'array<string,string>',
         'duplicate_strategy' => 'string',
         'default_status' => 'string',
         'import_source' => 'string',
@@ -395,7 +395,7 @@ class ConfigureContactImportRequest implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets field_mappings
      *
-     * @return string[]
+     * @return array<string,string>
      */
     public function getFieldMappings()
     {
@@ -405,7 +405,7 @@ class ConfigureContactImportRequest implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets field_mappings
      *
-     * @param string[] $field_mappings field_mappings
+     * @param array<string,string> $field_mappings CSV column header => contact field. Targets: `email` (required), `first_name`, `last_name`, `phone`, `company`, `country`, `city`, `state`, `job_title`, `birthday`, `audience`, `tags`, `status` (also sets the subscription), `custom:<field-uuid>`, or `ignore` to skip the column.
      *
      * @return self
      */

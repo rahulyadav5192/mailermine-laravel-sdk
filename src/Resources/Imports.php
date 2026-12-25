@@ -49,7 +49,7 @@ final class Imports extends BaseResource
      *
      * @param  string  $importId  Import job UUID.
      * @param array{
-     *     field_mappings: array<string, mixed>,
+     *     field_mappings: array<string, string>,
      *     duplicate_strategy?: string,
      *     default_status?: string,
      *     import_source?: string,
@@ -67,9 +67,13 @@ final class Imports extends BaseResource
      *
      * @throws ApiException When configuration is rejected.
      *
+     * `field_mappings` maps each CSV column header to a contact field (`email` is required;
+     * also first_name, last_name, phone, company, country, city, state, job_title, birthday,
+     * audience, tags, status, custom:<field-uuid>, or ignore).
+     *
      * @example
      * $mm->imports()->configure($importId, [
-     *     'field_mappings' => ['email' => 'Email'],
+     *     'field_mappings' => ['Email' => 'email', 'First name' => 'first_name', 'Notes' => 'ignore'],
      *     'duplicate_strategy' => 'update',
      * ]);
      */

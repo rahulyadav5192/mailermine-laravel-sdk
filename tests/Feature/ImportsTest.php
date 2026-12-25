@@ -34,7 +34,7 @@ final class ImportsTest extends TestCase
 
             $created = $client->imports()->create(['file' => $file]);
             $configured = $client->imports()->configure('import-1', [
-                'field_mappings' => ['email' => 'email'],
+                'field_mappings' => ['Email' => 'email', 'First name' => 'first_name'],
                 'duplicate_strategy' => 'update',
             ]);
             $started = $client->imports()->start('import-1');
@@ -50,7 +50,13 @@ final class ImportsTest extends TestCase
             self::assertSame('/api/v1/contacts/import', $upload->getUri()->getPath());
             self::assertStringContainsString('multipart/form-data', $upload->getHeaderLine('Content-Type'));
             self::assertStringContainsString('john@example.com', (string) $upload->getBody());
-            self::assertSame('/api/v1/contacts/imports/import-1/config', $this->historyRequest($history, 1)->getUri()->getPath());
+            $config = $this->historyRequest($history, 1);
+            self::assertSame('/api/v1/contacts/imports/import-1/config', $config->getUri()->getPath());
+            // The API reads an object of CSV column header => field; a list would match no column.
+            self::assertSame(
+                '{"field_mappings":{"Email":"email","First name":"first_name"},"duplicate_strategy":"update"}',
+                (string) $config->getBody(),
+            );
             self::assertSame('/api/v1/contacts/imports/import-1/start', $this->historyRequest($history, 2)->getUri()->getPath());
             self::assertSame('/api/v1/contacts/imports/import-1', $this->historyRequest($history, 3)->getUri()->getPath());
         } finally {
